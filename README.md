@@ -10,6 +10,15 @@ python -m unittest
 
 ## Real speech: LibriSpeech
 
+[Measured results](https://github.com/Mena-213/speech-error-audit/actions/runs/52134272729) on 73 utterances from **one speaker**, with 1,169 normalized reference words:
+
+| Whisper checkpoint | Word errors | WER |
+| --- | ---: | ---: |
+| tiny.en | 133 | 11.38% |
+| base.en | 111 | 9.50% |
+
+The larger checkpoint made 22 fewer errors overall, yet made more errors on 10 utterances. Select **Actions → Tests → Run workflow** to reproduce the comparison and inspect the affected IDs.
+
 Run two English Whisper models on the same [LibriSpeech validation excerpt](https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy). Despite the dataset name `dummy`, the clips contain real narrated audiobook speech from [LibriSpeech](https://www.openslr.org/12/) (Panayotov et al., CC BY 4.0).
 
 ```sh
