@@ -1,0 +1,7 @@
+id,language,reference,baseline,candidate
+en01,en,Please open the window,Please open window,Please open the window
+en02,en,Where is my bag?,Where is my bag?,Where is my bag?
+fr01,fr,Je voudrais un café,Je voudrais un thé,Je voudrais un café
+es01,es,El tren llega hoy,El tren llega hoy,El tren llega mañana
+ar01,ar,أين تقع المكتبة؟,أين المكتبة؟,أين تقع المكتبة
+ar02,ar,صباح الخير,صباح الخير اليوم,صباح الخير
