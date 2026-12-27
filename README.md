@@ -8,7 +8,18 @@ python audit.py demo.csv --normalize > report.json
 python -m unittest
 ```
 
-## Example finding
+## Real speech: LibriSpeech
+
+Run two English Whisper models on the same [LibriSpeech validation excerpt](https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy). Despite the dataset name `dummy`, the clips contain real narrated audiobook speech from [LibriSpeech](https://www.openslr.org/12/) (Panayotov et al., CC BY 4.0).
+
+```sh
+python -m pip install -r requirements-real.txt
+python librispeech.py
+```
+
+Use Python 3.12. The script downloads approximately 230 MB once, checks the audio archive and model weights, and transcribes locally. It uses [tiny.en](https://huggingface.co/Systran/faster-whisper-tiny.en) as baseline and [base.en](https://huggingface.co/Systran/faster-whisper-base.en) as candidate. Both use CPU int8 inference with greedy decoding, zero temperature and identical transcript normalization. This small clean-speech sample cannot characterize accents, noisy recordings or other languages.
+
+## Synthetic CSV walkthrough
 
 In the [synthetic multilingual demo](demo.csv), normalized WER falls from 4/21 (19.05%) to 1/21 (4.76%). The Spanish example still regresses: the candidate replaces `hoy` with `mañana`, changing the arrival day. The JSON report flags it:
 
